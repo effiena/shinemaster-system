@@ -1,583 +1,1199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1682589334458752"
-     crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shine Master Solution | Premium Car Wash & Detailing Skudai</title>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shine Master Solution</title>
-<script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1682589334458752"
-    crossorigin="anonymous"></script>
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+:root {
+    --bg:#080710;
+    --panel:#151020;
+    --panel2:#20142e;
+    --purple:#a72bea;
+    --purple-light:#d66aff;
+    --gold:#f5cf55;
+    --gold-light:#ffe89a;
+    --white:#fff;
+    --muted:#c5b8d2;
+    --line:rgba(204,130,255,.35);
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
 body {
     margin:0;
-    font-family:'Poppins',sans-serif;
-    background:#0f0f0f;
-    color:white;
+    font:15px/1.55 Arial,Helvetica,sans-serif;
+    color:var(--white);
+    background:
+        radial-gradient(ellipse at 75% 10%,#28103d 0%,transparent 42%),
+        radial-gradient(ellipse at 10% 55%,#180c2a 0%,transparent 45%),
+        var(--bg);
+    padding-bottom:100px;
     overflow-x:hidden;
 }
 
-/* ================= RAIN EFFECT ================= */
+/* PURPLE RAIN - ALWAYS BEHIND CONTENT */
 .rain {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.drop {
-    position: absolute;
-    width: 2px;
-    height: 60px;
-    background: linear-gradient(to bottom, #be2ed6, transparent);
-    animation: fall linear infinite;
-    opacity: 0.6;
-}
-
-@keyframes fall {
-    to { transform: translateY(100vh); }
-}
-
-/* ================= NAVBAR GLASS ================= */
-.navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 10px 20px;
-    background: rgba(20,20,20,0.75);
-    backdrop-filter: blur(12px);
-
-    z-index: 1000;
-}
-
-/* LEFT TITLE */
-.nav-left h2 {
-    font-size: 16px;
-    white-space: nowrap;
-}
-
-/* RIGHT MENU */
-.nav-right {
-    display: flex;
-    gap: 15px;
-}
-
-/* LINKS */
-.nav-right a {
-    color: #be2ed6;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.nav-right a:hover {
-    color: #ffd700;
-}
-@media (max-width: 768px) {
-
-    .nav-left h2 {
-        font-size: 13px;
-    }
-
-    .nav-right {
-        gap: 10px;
-    }
-
-    .nav-right a {
-        font-size: 12px;
-    }
-}
-
-/* ================= SECTIONS ================= */
-.section {
-    padding:80px 40px;
-    position:relative;
-    z-index:1;
-}
-
-/* ================= HERO CENTER FIX ================= */
-.home {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-
-    min-height: 100vh;
-
-    /* FIX: better spacing */
-    padding-top: 100px;
-    padding-bottom: 40px;
-
-    background: linear-gradient(45deg,#111,#2a0f3a,#111);
-}
-
-.logo {
-    width: 35vw;
-    max-width: 260px;
-    min-width: 140px;
-    margin-bottom: 20px;
-
-    /* glow base */
-    filter: drop-shadow(0 0 10px #be2ed6);
-
-    /* animation */
-    animation: logoPulse 2.5s infinite ease-in-out;
-}
-
-/* PULSE + GLOW ANIMATION */
-@keyframes logoPulse {
-    0% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 8px #be2ed6);
-    }
-
-    50% {
-        transform: scale(1.08);
-        filter: drop-shadow(0 0 25px #be2ed6)
-                drop-shadow(0 0 45px #ffd700);
-    }
-
-    100% {
-        transform: scale(1);
-        filter: drop-shadow(0 0 8px #be2ed6);
-    }
-}
-
-/* TITLE */
-.home h1 {
-    font-size: 42px;
-    color: #be2ed6;
-    margin: 10px 0;
-
-    animation: glow 2s infinite alternate;
-}
-
-/* SUBTEXT */
-.home p {
-    font-size: 10px;
-    color: #ccc;
-}
-
-/* ================= MOBILE OPTIMIZATION ================= */
-@media (max-width: 600px) {
-
-    .logo {
-        width: 65vw;
-    }
-
-    .home h1 {
-        font-size: 26px;
-    }
-
-    .home p {
-        font-size: 14px;
-    }
-
-    .section {
-        padding: 70px 20px;
-    }
-}
-
-@keyframes glow {
-    from { text-shadow:0 0 10px #be2ed6; }
-    to { text-shadow:0 0 25px #be2ed6; }
-}
-
-@keyframes glowPulse {
-    0%, 100% {
-        text-shadow:
-            0 0 6px #be2ed6,
-            0 0 14px #be2ed6;
-    }
-    50% {
-        text-shadow:
-            0 0 12px #be2ed6,
-            0 0 25px #be2ed6;
-    }
-}
-
-/* ================= CARDS ================= */
-.card-container {
-    display:flex;
-    flex-wrap:wrap;
-    gap:20px;
-}
-
-.card {
-    flex:1;
-    min-width:250px;
-    background:#1a1a1a;
-    padding:20px;
-    border-radius:12px;
-    transition:0.3s;
-}
-
-.card:hover {
-    transform:translateY(-5px);
-    background:#2a0f3a;
-}
-
-/* ================= BUTTON ================= */
-.btn {
-    background:#ffd700;
-    border:none;
-    padding:10px 15px;
-    border-radius:8px;
-    cursor:pointer;
-}
-
-.btn:hover {
-    background:#a855f7;
-    color:white;
-}
-
-/* ================= MAP 2 PANEL ================= */
-.map-container {
-    display:flex;
-    flex-wrap:wrap;
-    gap:20px;
-}
-
-.map-box {
-    flex:1;
-    min-width:300px;
-    height:320px;
-    border-radius:12px;
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
     overflow:hidden;
 }
 
-.map-info {
-    flex:1;
-    min-width:300px;
-    background:#1a1a1a;
-    padding:20px;
-    border-radius:12px;
+.drop {
+    position:absolute;
+    top:-80px;
+    width:2px;
+    height:65px;
+    background:linear-gradient(to bottom,transparent,var(--purple-light),transparent);
+    animation:fall linear infinite;
+    opacity:.25;
 }
 
-/* ================= FLOAT CHAT (WHATSAPP) ================= */
-.chat-toggle {
-    position:fixed;
-    bottom:20px;
-    right:20px;
-    background:#25D366;
-    color:white;
-    font-size:22px;
+@keyframes fall {
+    to { transform:translateY(110vh); }
+}
+
+/* CONTENT LAYERS */
+header, main, footer {
+    position:relative;
+    z-index:2;
+}
+
+.wrap {
+    width:min(1240px,94%);
+    margin:auto;
+}
+
+/* NAVIGATION */
+header {
+    background:linear-gradient(110deg,rgba(8,7,16,.97),rgba(30,12,46,.94));
+    border-bottom:1px solid var(--line);
+    box-shadow:0 8px 35px rgba(0,0,0,.4);
+}
+
+.nav {
+    min-height:90px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:12px 0;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    min-width:0;
+}
+
+.brand img {
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 12px rgba(190,46,214,.65));
+}
+
+.brand-name {
+    color:#fff;
+    font-size:clamp(15px,2vw,23px);
+    font-weight:900;
+    letter-spacing:1.4px;
+    line-height:1.2;
+}
+
+.brand-sub {
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:2px;
+    margin-top:5px;
+}
+
+.registration {
+    color:#bcaec8;
+    font-size:10px;
+}
+
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.nav-links a {
+    color:#eee6f5;
+    text-decoration:none;
+    font-weight:700;
+    font-size:13px;
+}
+
+.nav-links a:hover { color:var(--gold); }
+
+.nav-book {
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:30px;
+    color:#171020 !important;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    box-shadow:0 0 20px rgba(245,207,85,.2);
+}
+
+/* HERO */
+.hero {
+    display:grid;
+    grid-template-columns: .92fr 1.08fr;
+    align-items:center;
+    gap:25px;
+    min-height:410px;
+    padding:42px 0 35px;
+}
+
+.hero-copy { position:relative; z-index:1; }
+
+.eyebrow {
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:11px;
+    font-weight:800;
+}
+
+h1 {
+    margin:15px 0;
+    font-size:clamp(38px,5.5vw,68px);
+    line-height:1.02;
+    font-weight:900;
+    letter-spacing:-2px;
+}
+
+h1 span { color:var(--gold); }
+
+.hero-copy p {
+    color:#d3c7dc;
+    font-size:16px;
+    max-width:470px;
+}
+
+.hero-tagline {
+    margin-top:22px;
+    color:var(--gold-light);
+    font-weight:800;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+.hero-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:25px;
+}
+
+.hero-actions a {
+    padding:12px 19px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:800;
+    font-size:13px;
+}
+
+.primary-action {
+    color:#160d20;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+}
+
+.secondary-action {
+    color:#fff;
+    border:1px solid var(--purple-light);
+    background:rgba(116,32,151,.16);
+}
+
+/* MERCEDES STYLE SVG DISPLAY */
+.car-stage {
+    position:relative;
+    min-width:0;
+    min-height:310px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    border-radius:25px;
+    background:
+        radial-gradient(ellipse at 50% 75%,rgba(163,43,234,.34),transparent 60%),
+        linear-gradient(145deg,rgba(37,19,55,.2),rgba(7,7,14,.1));
+}
+
+.car-stage:before {
+    content:"";
+    position:absolute;
+    width:85%;
+    height:2px;
+    bottom:45px;
+    background:linear-gradient(90deg,transparent,var(--purple-light),var(--gold),transparent);
+    box-shadow:0 0 28px var(--purple);
+}
+
+.car-stage:after {
+    content:"";
+    position:absolute;
+    width:75%;
+    height:70px;
+    bottom:12px;
+    background:radial-gradient(ellipse,rgba(179,62,239,.3),transparent 70%);
+    filter:blur(12px);
+}
+
+.car-art {
+    width:100%;
+    max-width:650px;
+    position:relative;
+    z-index:1;
+    filter:drop-shadow(0 15px 20px rgba(0,0,0,.65));
+    animation:carFloat 5s ease-in-out infinite;
+}
+
+@keyframes carFloat {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-7px); }
+}
+
+.car-caption {
+    position:absolute;
+    right:15px;
+    bottom:12px;
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+    z-index:2;
+}
+
+/* BENEFITS */
+.benefits {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin:5px 0 30px;
+}
+
+.benefit {
+    display:flex;
+    align-items:center;
+    gap:12px;
     padding:15px;
-    border-radius:50%;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:rgba(28,18,40,.8);
+}
+
+.benefit-icon {
+    color:var(--gold);
+    font-size:24px;
+}
+
+.benefit strong {
+    display:block;
+    font-size:13px;
+}
+
+.benefit small {
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* MAIN CONTENT */
+main { padding-bottom:30px; }
+
+.section-heading {
+    margin:38px 0 15px;
+}
+
+.section-heading h2 {
+    margin:0;
+    font-size:25px;
+    color:#fff;
+}
+
+.section-heading p {
+    margin:4px 0 0;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* CAR SIZE SELECTOR */
+.sizes {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    padding:15px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:linear-gradient(130deg,rgba(34,20,48,.95),rgba(13,11,22,.95));
+}
+
+button {
+    font:inherit;
     cursor:pointer;
-    z-index:999;
-    box-shadow:0 0 15px rgba(0,255,100,0.4);
 }
 
-/* ================= SIMPLE ANIMATION ================= */
-.shine {
-    animation: shineMove 3s infinite;
+.sizes button {
+    min-height:85px;
+    padding:12px 8px;
+    color:#fff;
+    border:1px solid rgba(195,145,220,.3);
+    border-radius:11px;
+    background:#1a1424;
+    font-weight:800;
+    font-size:13px;
+    transition:.2s;
 }
 
-@keyframes shineMove {
-    0% { filter: brightness(1); }
-    50% { filter: brightness(1.4); }
-    100% { filter: brightness(1); }
+.sizes button:before {
+    content:"◆";
+    display:block;
+    font-size:20px;
+    color:var(--gold);
+    margin-bottom:5px;
 }
 
-#home {
-    text-align: center; /* centers text + inline elements */
+.sizes button[aria-pressed=true] {
+    color:var(--gold);
+    border:2px solid var(--gold);
+    background:linear-gradient(145deg,#382044,#21142e);
+    box-shadow:0 0 18px rgba(245,207,85,.2);
 }
 
-.card-link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
+/* SERVICE LIST */
+#list {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
 }
 
-.card {
-    cursor: pointer;
-    transition: 0.3s;
+#list h2 {
+    grid-column:1/-1;
+    margin:16px 0 -10px;
+    color:var(--gold);
+    font-size:21px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:9px;
 }
 
-.card:hover {
-    transform: scale(1.03);
-    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+.item {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:10px;
+    padding:15px;
+    border:1px solid rgba(191,132,220,.22);
+    border-radius:11px;
+    background:linear-gradient(135deg,rgba(31,22,43,.96),rgba(16,13,25,.96));
+    box-shadow:0 5px 18px rgba(0,0,0,.18);
 }
 
-.shine-title {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 800;
-    font-size: 42px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-
-    text-align: center;
+.item span {
+    font-size:13px;
+    font-weight:700;
 }
 
-.shine-title span {
-    position: relative;
-    display: inline-block;
-    margin: 0 10px;
-
-    color: #ffffff;
-
-    text-shadow:
-        0 0 8px #be2ed6,
-        0 0 18px #be2ed6;
-
-    animation: glowPulse 2.5s infinite ease-in-out;
+.item b {
+    color:var(--gold);
+    font-size:14px;
+    white-space:nowrap;
 }
 
-@keyframes gradientMove {
-    0% { background-position: 0%; }
-    100% { background-position: 200%; }
+.item button {
+    min-width:62px;
+    padding:8px 10px;
+    border:1px solid var(--purple-light);
+    border-radius:7px;
+    background:#281538;
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
 }
 
-
-
-@keyframes shineSweep {
-    0% { left: -80%; }
-    100% { left: 130%; }
+.item button[aria-pressed=true] {
+    background:var(--gold);
+    color:#1b1021;
+    border-color:var(--gold);
 }
 
-.top-banner {
-    text-align: center;
-    margin-top: 10px;
-    margin-bottom: 20px;
+.item details {
+    grid-column:1/-1;
+    color:#d4c6df;
+    font-size:12px;
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:9px;
 }
 
-.top-banner img {
-    width: 50%;
-    max-width: 700px;
-    height: 220px;
-    object-fit: cover;
-    justify-content: center;
-    border-radius: 14px;
-
-    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
-    border: 2px solid #9b5cff;
-
-    transition: transform 0.3s ease;
+.item summary {
+    color:var(--purple-light);
+    cursor:pointer;
+    font-weight:700;
 }
 
-.top-banner img:hover {
-    transform: scale(1.02);
+.item details br { line-height:2; }
+
+.item small {
+    color:#bcaec8;
+    font-size:11px;
 }
 
-/* VIDEO SECTION */
-.video-section {
-    margin-top: 30px;
-    display: flex;
-    justify-content: center;
-    position: relative;
-    z-index: 2; /* above rain */
+/* BOOKING */
+.booking-grid {
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:18px;
+    margin-top:38px;
 }
 
-.video-section video {
-    width: 95%;
-    max-width: 900px;
-    border-radius: 14px;
+.booking-panel {
+    padding:23px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:linear-gradient(145deg,#20132d,#100d19);
+    box-shadow:0 8px 30px rgba(0,0,0,.22);
+}
 
-    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+.booking-panel h2 {
+    margin:0 0 7px;
+    font-size:22px;
+}
 
-    object-fit: cover;
+.booking-panel p {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.price-summary {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+    min-height:180px;
+}
+
+.price-summary .price-label {
+    color:#d8c8e4;
+    font-size:13px;
+}
+
+.price-summary #total {
+    color:var(--gold);
+    font-size:23px;
+    font-weight:900;
+    margin-top:8px;
+}
+
+.booking-form {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 13px;
+}
+
+label {
+    display:block;
+    color:#eee4f6;
+    font-size:12px;
+    font-weight:700;
+}
+
+label input {
+    display:block;
+    width:100%;
+    margin:5px 0 13px;
+    padding:12px;
+    font:inherit;
+    font-size:13px;
+    color:#21172b;
+    background:#fff;
+    border:1px solid #c7b6d4;
+    border-radius:8px;
+}
+
+label input:focus {
+    outline:2px solid var(--purple-light);
+}
+
+.section-note {
+    grid-column:1/-1;
+    color:#c8bad3;
+    font-size:11px;
+}
+
+/* BUSINESS INFO */
+.business-info {
+    margin:20px 0 30px;
+    padding:23px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:rgba(26,17,37,.95);
+}
+
+.business-info strong { color:var(--gold); }
+
+.business-info p {
+    margin:5px 0;
+    color:#e0d5e9;
+    font-size:13px;
+}
+
+.business-info a {
+    display:inline-block;
+    margin-top:8px;
+    color:var(--gold);
+    font-weight:800;
+}
+
+/* FOOTER */
+footer {
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:10;
+    padding:12px 0;
+    background:rgba(9,7,16,.97);
+    border-top:1px solid var(--purple);
+    box-shadow:0 -5px 25px rgba(0,0,0,.4);
+    backdrop-filter:blur(12px);
+}
+
+footer .wrap {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+
+#total {
+    color:var(--gold);
+    font-size:13px;
+    font-weight:800;
+}
+
+#send {
+    padding:12px 22px;
+    border:0;
+    border-radius:8px;
+    color:#170e20;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    font-size:13px;
+    font-weight:900;
+    white-space:nowrap;
+    box-shadow:0 0 16px rgba(245,207,85,.2);
+}
+
+/* RESPONSIVE */
+@media(max-width:800px) {
+    .nav-links { gap:12px; }
+    .nav-links a { font-size:11px; }
+    .hero { grid-template-columns:1fr 1fr; }
+    #list { grid-template-columns:1fr; }
+}
+
+@media(max-width:600px) {
+    body { padding-bottom:90px; }
+
+    .wrap { width:92%; }
+
+    .nav {
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+        padding:12px 0;
+    }
+
+    .brand { width:100%; justify-content:center; }
+    .brand img { width:58px;height:58px; }
+
+    .nav-links {
+        width:100%;
+        justify-content:center;
+        gap:16px;
+    }
+
+    .nav-links a { font-size:11px; }
+
+    .nav-book { padding:8px 12px; }
+
+    .hero {
+        grid-template-columns:1fr;
+        text-align:center;
+        gap:5px;
+        padding:30px 0 15px;
+    }
+
+    h1 { font-size:43px; }
+
+    .hero-copy p { margin-left:auto;margin-right:auto; }
+
+    .hero-actions { justify-content:center; }
+
+    .car-stage { min-height:220px; }
+
+    .benefits { grid-template-columns:1fr; gap:8px; }
+
+    .benefit { padding:10px 14px; }
+
+    .sizes { gap:7px;padding:9px; }
+
+    .sizes button { font-size:11px;padding:8px 3px; }
+
+    .booking-grid { grid-template-columns:1fr; }
+
+    .booking-form { grid-template-columns:1fr; }
+
+    .booking-panel { padding:17px; }
+
+    footer .wrap { gap:7px; }
+
+    #total { font-size:11px; }
+
+    #send { padding:11px 12px;font-size:11px; }
+
+    .section-heading h2 { font-size:21px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .drop,.car-art { animation:none; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- RAIN -->
 <div class="rain" id="rain"></div>
 
-<!-- NAVBAR -->
-<div class="navbar">
-    <div class="nav-left">
-        <h2 class="shine">SHINE MASTER SOLUTION</h2>
-    </div>
+<header>
+    <div class="wrap nav">
 
-    <div class="nav-right">
-        <a href="#home">Home</a>
-        <a href="#package">Package</a>
-        <a href="#location">Location</a>
-    </div>
-</div>
-
-
-<!-- HOME -->
-<div class="section home" id="home">
-
-    <img src="{{ url_for('static', filename='logoa.png') }}" alt="Shine Master Logo" class="logo">
-
-    <h1 class="shine-title">
-          <span>SHINE</span>
-          <span>MASTER</span>
-          <span>SOLUTION</span>
-    </h1>
-
-    <p>Polishing • Coating • Waxing</p>
-
-</div>
-
-
-<!-- PACKAGE -->
-<div class="section" id="package">
-    <h2>Packages</h2>
-
-
-    <div class="card-container">
-        <a onclick="goToDispo()" class="card-link">
-        
-            <div class="card">
-                <h3>DISPO Graphene Coating</h3>
-                <p> RECOMMENDED PACKAGES </p>
-                <p> Discount RM200 up to first 100 cars </p>
+        <div class="brand">
+            <img src="{{ url_for('static', filename='logoa.png') }}"
+                 alt="Shine Master Solution Logo">
+            <div>
+                <div class="brand-name">SHINE MASTER SOLUTION</div>
+                <div class="brand-sub">CAR WASH • POLISHING • COATING</div>
+                <div class="registration">SA0650100-H</div>
             </div>
-        </a>
-        
-        <a onclick="goToMembers()" class="card-link">    
-            <div class="card">
-                <h3>Membership Packages</h3>
-                <p> Washing </p>
-                <p> Including Snow Wash And Interior Touch </p>
-            </div>
-        </a>
-
-        <div class="card">
-        <a onclick="goToCoating()" class="card-link">
-            <h3>Detailings Packages</h3>
-            <p>Interior + Exterior Premium</p>
-            <p>Interior And Exterior Touch Up</p>
-        </a>
-        </div>
-    </div>
-</div>
-
-<!-- VIDEO SECTION -->
-<div class="video-section">
-    <video autoplay muted loop playsinline>
-        <source src="/static/launch.mp4" type="video/mp4">
-    </video>
-</div>
-
-<!-- LOCATION 2 PANEL -->
-<div class="section" id="location">
-    <h2>Our Location</h2>
-
-    <div class="map-container">
-
-        <!-- LEFT MAP -->
-        <div class="map-box">
-            <iframe width="100%" height="100%"
-            src="https://maps.google.com/maps?q=Shine%20Master%20Solution%20Skudai&t=&z=16&output=embed"></iframe>
         </div>
 
-        <!-- RIGHT INFO -->
-        <div class="map-info">
-            <h3>Visit Us</h3>
-            <p>Shine Master Solution</p>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#booking">Booking</a>
+            <a href="#location">Location</a>
+            <a class="nav-book" href="#booking">Book Now</a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="wrap hero" id="home">
+
+    <div class="hero-copy">
+        <div class="eyebrow">Premium car care • Skudai Johor</div>
+
+        <h1>
+            SHINE<br>
+            MASTER<br>
+            <span>SOLUTION.</span>
+        </h1>
+
+        <p>
+            Give your car the premium care it deserves.
+            Professional washing, polishing, waxing and
+            Artdeshine coating.
+        </p>
+
+        <div class="hero-tagline">
+            CLEANER CAR. HEALTHIER YOU. DRIVE BETTER.
+        </div>
+
+        <div class="hero-actions">
+            <a class="primary-action" href="#services">Explore Services</a>
+            <a class="secondary-action" href="#booking">Book Your Visit</a>
+        </div>
+    </div>
+
+    <div class="car-stage">
+        <!-- Inline SVG luxury Mercedes-inspired sedan illustration -->
+        <svg class="car-art" viewBox="0 0 760 390"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img" aria-label="Luxury black Mercedes-style sedan">
+
+            <defs>
+                <linearGradient id="bodyPaint" x1="0" y1="0" x2="0.8" y2="1">
+                    <stop offset="0" stop-color="#77717e"/>
+                    <stop offset=".18" stop-color="#22202b"/>
+                    <stop offset=".48" stop-color="#08080e"/>
+                    <stop offset=".72" stop-color="#38313f"/>
+                    <stop offset="1" stop-color="#08070d"/>
+                </linearGradient>
+
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#8b9bad"/>
+                    <stop offset=".25" stop-color="#252c3b"/>
+                    <stop offset="1" stop-color="#080b14"/>
+                </linearGradient>
+
+                <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f5e5a0"/>
+                    <stop offset=".4" stop-color="#8d8b9a"/>
+                    <stop offset="1" stop-color="#26232d"/>
+                </linearGradient>
+
+                <linearGradient id="headlight" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fff"/>
+                    <stop offset="1" stop-color="#9b61ff"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Ground reflection -->
+            <ellipse cx="390" cy="335" rx="320" ry="24"
+                     fill="#a52ce8" opacity=".18"/>
+
+            <!-- Car body -->
+            <path d="M73 265
+                     L95 219
+                     Q109 194 151 184
+                     L235 166
+                     L302 105
+                     Q329 78 375 76
+                     L503 79
+                     Q544 83 573 121
+                     L625 185
+                     L677 207
+                     Q704 219 711 247
+                     L707 278
+                     Q700 296 675 300
+                     L105 300
+                     Q76 296 73 265Z"
+                  fill="url(#bodyPaint)"
+                  stroke="#a7a0b2" stroke-width="3"/>
+
+            <!-- Windows -->
+            <path d="M263 165 L320 105 Q338 91 373 91
+                     L423 93 L431 165Z"
+                  fill="url(#glass)" stroke="#777486" stroke-width="3"/>
+
+            <path d="M441 94 L500 96 Q525 100 545 129
+                     L571 166 L443 165Z"
+                  fill="url(#glass)" stroke="#777486" stroke-width="3"/>
+
+            <path d="M438 97 L438 165" stroke="#b5aebd" stroke-width="3"/>
+
+            <!-- Window reflections -->
+            <path d="M287 154 L330 109" stroke="#e3d6f2" stroke-width="4" opacity=".3"/>
+            <path d="M462 104 L526 148" stroke="#e3d6f2" stroke-width="4" opacity=".2"/>
+
+            <!-- Door lines -->
+            <path d="M254 174 L230 276 M437 172 L435 279 M580 177 L601 274"
+                  stroke="#918898" stroke-width="2" opacity=".65"/>
+
+            <!-- Door handles -->
+            <path d="M326 206 L363 205 M475 205 L508 205"
+                  stroke="#e5d5ad" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Front grille -->
+            <path d="M83 222 Q128 196 184 207 L172 264
+                     Q123 272 83 251Z"
+                  fill="#090910" stroke="#aaa2b4" stroke-width="3"/>
+
+            <path d="M97 222 L169 222 M91 232 L174 232 M88 243 L174 243"
+                  stroke="#8c8497" stroke-width="3"/>
+
+            <!-- Star-like grille emblem -->
+            <circle cx="139" cy="236" r="18" fill="#15141d" stroke="url(#metal)" stroke-width="3"/>
+            <path d="M139 220 L139 251 M125 244 L139 220 L153 244"
+                  stroke="#e8dfc9" stroke-width="2.5" fill="none"/>
+
+            <!-- Headlights -->
+            <path d="M180 207 Q213 187 248 188 L226 218
+                     Q204 224 176 221Z"
+                  fill="url(#headlight)" stroke="#e8d9ff" stroke-width="2"/>
+            <path d="M178 214 L226 208" stroke="#fff" stroke-width="3"/>
+
+            <!-- Front bumper and lower grille -->
+            <path d="M84 256 Q119 278 174 265 L204 282
+                     Q152 305 91 282Z"
+                  fill="#08080e" stroke="#777180" stroke-width="2"/>
+
+            <path d="M110 276 L171 276" stroke="#aaa1b5" stroke-width="3"/>
+
+            <!-- Rear light -->
+            <path d="M635 210 Q676 212 694 238
+                     L687 253 L641 239Z"
+                  fill="#9e174e" stroke="#ff8eb6" stroke-width="2"/>
+
+            <!-- Wheels -->
+            <g>
+                <circle cx="236" cy="286" r="57" fill="#08080b" stroke="#77717f" stroke-width="5"/>
+                <circle cx="236" cy="286" r="42" fill="#292632" stroke="url(#metal)" stroke-width="5"/>
+                <circle cx="236" cy="286" r="10" fill="#c4b6ce"/>
+                <g stroke="#c3b9cb" stroke-width="4">
+                    <path d="M236 246 V326 M196 286 H276 M208 258 L264 314 M264 258 L208 314"/>
+                </g>
+                <circle cx="236" cy="286" r="25" fill="none" stroke="#77717f" stroke-width="3"/>
+            </g>
+
+            <g>
+                <circle cx="584" cy="286" r="57" fill="#08080b" stroke="#77717f" stroke-width="5"/>
+                <circle cx="584" cy="286" r="42" fill="#292632" stroke="url(#metal)" stroke-width="5"/>
+                <circle cx="584" cy="286" r="10" fill="#c4b6ce"/>
+                <g stroke="#c3b9cb" stroke-width="4">
+                    <path d="M584 246 V326 M544 286 H624 M556 258 L612 314 M612 258 L556 314"/>
+                </g>
+                <circle cx="584" cy="286" r="25" fill="none" stroke="#77717f" stroke-width="3"/>
+            </g>
+
+            <!-- Body highlights -->
+            <path d="M190 188 Q360 154 551 187"
+                  stroke="#eee0ff" stroke-width="3" opacity=".35" fill="none"/>
+            <path d="M285 277 Q405 290 536 276"
+                  stroke="#c36aff" stroke-width="3" opacity=".35" fill="none"/>
+
+            <!-- Side mirror -->
+            <path d="M559 175 Q580 161 598 179 L586 194 L560 189Z"
+                  fill="#17141f" stroke="#b9afc5" stroke-width="2"/>
+
+        </svg>
+        <div class="car-caption">PREMIUM AUTOMOTIVE DETAILING</div>
+    </div>
+
+</section>
+
+<div class="wrap benefits">
+    <div class="benefit">
+        <span class="benefit-icon">✦</span>
+        <div><strong>Premium Care</strong><small>Quality detailing products</small></div>
+    </div>
+    <div class="benefit">
+        <span class="benefit-icon">♛</span>
+        <div><strong>Professional Service</strong><small>Attention to every detail</small></div>
+    </div>
+    <div class="benefit">
+        <span class="benefit-icon">✧</span>
+        <div><strong>Long-Lasting Protection</strong><small>Shine and surface care</small></div>
+    </div>
+</div>
+
+<main class="wrap">
+
+    <section id="services">
+        <div class="section-heading">
+            <h2>Select Your Car Size</h2>
+            <p>Choose your vehicle size to calculate your service price.</p>
+        </div>
+
+        <div class="sizes" role="group" aria-label="Car size">
+            <button type="button" aria-pressed="true">Sedan</button>
+            <button type="button" aria-pressed="false">SUV / MPV</button>
+            <button type="button" aria-pressed="false">Large MPV / 4x4</button>
+        </div>
+
+        <div id="list"></div>
+    </section>
+
+    <section id="booking" class="booking-grid">
+
+        <div class="booking-panel price-summary">
+            <div class="eyebrow">Your selection</div>
+            <h2>Live Price Calculator</h2>
+            <div class="price-label">Estimated total</div>
+            <div id="total" aria-live="polite">0 selected, estimated RM0</div>
+            <p>Select your preferred services to calculate your estimate.</p>
+        </div>
+
+        <div class="booking-panel">
+            <h2>Book Your Service</h2>
+            <p>Complete your details and continue through WhatsApp.</p>
+
+            <div class="booking-form">
+                <label>
+                    Name
+                    <input id="name" autocomplete="name" placeholder="Your name">
+                </label>
+
+                <label>
+                    Car model and plate
+                    <input id="car" placeholder="e.g. Mercedes-Benz C200">
+                </label>
+
+                <label>
+                    Preferred date
+                    <input id="date" type="date">
+                </label>
+
+                <label>
+                    Preferred time
+                    <input id="time" type="time">
+                </label>
+
+                <p class="section-note">
+                    Your booking is confirmed only after we reply on WhatsApp.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="location">
+        <div class="section-heading">
+            <h2>Visit Our Studio</h2>
+            <p>We look forward to taking care of your vehicle.</p>
+        </div>
+
+        <div class="business-info">
+            <strong>SHINE MASTER SOLUTION</strong>
             <p>(SA0650100-H)</p>
             <p>68, Jalan Putra 1</p>
             <p>Taman Tan Sri Yaacob</p>
             <p>81300 Skudai, Johor</p>
-
-            <button class="btn" onclick="goToBooking()">Book With Us</button>
+            <p>
+                <a href="https://maps.google.com/?q=Shine+Master+Solution+Skudai"
+                   target="_blank" rel="noopener">
+                    Open in Google Maps ↗
+                </a>
+            </p>
         </div>
+    </section>
 
+</main>
+
+<footer>
+    <div class="wrap">
+        <span id="total" aria-live="polite">0 selected, estimated RM0</span>
+        <button type="button" id="send">Book on WhatsApp ↗</button>
     </div>
-</div>
-
-<!-- FLOAT WHATSAPP BUTTON -->
-<div class="chat-toggle" onclick="openWhatsApp()">💬</div>
-<audio id="bg-music" loop>
-    <source src="{{ url_for('static', filename='audio/wetted.m4a') }}" type="audio/mp4">
-</audio>
+</footer>
 
 <script>
-/* ================= WHATSAPP ================= */
-function openWhatsApp() {
-    window.open("https://wa.me/60182096907", "_blank");
-}
 
-/* ================= RAIN EFFECT ================= */
+
+// SHINE MASTER SOLUTION WHATSAPP
+const WHATSAPP = "60109383789";
+
+// PURPLE RAIN
 function createRain() {
     const rain = document.getElementById("rain");
 
-    for (let i = 0; i < 80; i++) {
-        let drop = document.createElement("div");
-        drop.classList.add("drop");
-
+    for (let i = 0; i < 65; i++) {
+        const drop = document.createElement("div");
+        drop.className = "drop";
         drop.style.left = Math.random() * 100 + "vw";
-        drop.style.animationDuration = (0.5 + Math.random()) + "s";
-        drop.style.opacity = Math.random();
-
+        drop.style.animationDuration = (0.7 + Math.random() * 1.5) + "s";
+        drop.style.animationDelay = (Math.random() * 3) + "s";
+        drop.style.opacity = 0.12 + Math.random() * 0.25;
         rain.appendChild(drop);
     }
 }
 
 createRain();
 
-function goToDispo() {
-    window.location.href = "/dispo";
+const base = "Interior dust removal 内饰除尘|Interior vacuum 内饰吸尘|";
+
+const wipe = base +
+    "Interior wipe down 内饰擦拭|" +
+    "Tyre & rim cleaning 轮胎轮毂清洁|" +
+    "Tyre shine 轮胎光亮剂";
+
+// [name, sedan, suv, large, time, inclusions]
+const data = {
+
+    "Car wash packages": [
+
+        ["Normal car wash",20,24,28,"1–1.5 hours",
+        "Coating shampoo 镀膜洗车液|" + wipe],
+
+        ["Elegant car wash",48,58,68,"1.5–2.5 hours",
+        "Pre-wash shampoo 预洗液|Golden wash shampoo 黄金洗车液|Water polish clay cloth 水抛光粘土布处理|Nano coat 纳米涂层|" + wipe],
+
+        ["Coloured Wash Liquid 2.0 car spa",68,88,108,"2–3.5 hours",
+        "Coloured pre-wash 彩色预洗液|Coloured wash liquid 彩色洗车液|Clay cloth treatment 粘土布处理|Water-activated 水激活|Nano seal v3 纳米密封|" + base + "Interior disinfectant wipe 内饰消毒剂擦拭|Air disinfectant 内饰消毒/杀菌/除臭|Engine seal v2 (dressing) 发动机密封件|Tyre & rim cleaning 轮胎轮毂清洁|Tyre shine 轮胎光亮剂"],
+
+        ["Maintenance car wash",128,138,148,"",
+        "Pre-wash shampoo 预洗液|Ceramic high foam 陶瓷洗车液|Clay cloth treatment 粘土布处理|Graphene seal v3 石墨烯密封剂|" + base + "Interior cleaner (coating) 内饰清洁镀膜剂|Air disinfectant 内饰消毒/杀菌/除臭|Engine bay cleaner (coating) 发动机镀膜剂处理|Tyre & rim cleaning 轮胎轮毂清洁|Tyre shine 轮胎光亮剂"]
+
+    ],
+
+    "Polishing, waxing and coating": [
+
+        ["Polishing & coating (Artdeshine)",488,588,688],
+        ["Polishing & waxing",280,380,480],
+        ["Waxing",80,100,120],
+        ["Window polish & coating (Artdeshine)",160,190,220],
+        ["All glass coating",60,80,100],
+        ["Headlight polish & coating (Artdeshine)",80,80,80],
+        ["Rim coating (Artdeshine)",80,80,80],
+        ["Rim coating, new rims (Artdeshine)",150,150,150],
+        ["Exterior plastic trim coating",40,60,80]
+
+    ],
+
+    "Interior and add-ons": [
+
+        ["Interior cleaning & coating (Artdeshine)",380,480,580],
+        ["Interior cleaning & conditioner",180,280,380],
+        ["Interior disinfectant & nano mist",30,40,50],
+        ["Engine bay cleaner (Artdeshine)",60,60,60],
+        ["Water polish + water-activated",15,18,21],
+        ["Nano mist",8,8,8],
+        ["Chemical removal",15,18,21,"30–45 minutes"]
+
+    ]
+
+};
+
+let size = 0;
+
+const picked = new Set();
+const all = Object.values(data).flat();
+
+const $ = id => document.getElementById(id);
+
+function draw() {
+
+    $("list").innerHTML = Object.entries(data).map(([group,items]) => {
+
+        return "<h2>" + group + "</h2>" +
+
+        items.map(service => {
+
+            const i = all.indexOf(service);
+            const on = picked.has(i);
+
+            return `
+                <div class="item">
+
+                    <span>
+                        ${service[0]}
+                        ${service[4] ? "<br><small>" + service[4] + "</small>" : ""}
+                    </span>
+
+                    <b>RM${service[size+1]}</b>
+
+                    <button
+                        type="button"
+                        data-i="${i}"
+                        aria-pressed="${on}">
+                        ${on ? "Added" : "Add"}
+                    </button>
+
+                    ${service[5] ?
+                        "<details><summary>What's included</summary>" +
+                        service[5].split("|").join("<br>") +
+                        "</details>"
+                        : ""}
+
+                </div>
+            `;
+
+        }).join("");
+
+    }).join("");
+
+    const sum = [...picked].reduce(
+        (total,i) => total + all[i][size+1],
+        0
+    );
+
+    document.querySelectorAll("#total").forEach(el => {
+        el.textContent = picked.size + " selected, estimated RM" + sum;
+    });
 }
 
-function goToMembers() {
-    window.location.href = "/members";
-}
+// ADD / REMOVE SERVICES
+$("list").onclick = event => {
 
-function goToCoating() {
-    window.location.href = "/coating";
-}
+    const button = event.target.closest("button");
 
-function goToBooking() {
-    window.location.href = "/new_booking";
-}
+    if (!button) return;
 
-let music = document.getElementById("bg-music");
-let started = false;
+    const i = Number(button.dataset.i);
 
-function startMusic() {
-    if (started) return;
-    started = true;
+    if (picked.has(i)) {
+        picked.delete(i);
+    } else {
+        picked.add(i);
+    }
 
-    if (!music) return;
+    draw();
 
-    music.muted = false;   // 🔥 important
-    music.volume = 0;
+    const updatedButton = $("list").querySelector(`[data-i="${i}"]`);
 
-    music.play().catch(err => console.log("Blocked:", err));
+    if (updatedButton) updatedButton.focus();
+};
 
-    // smooth fade-in
-    let fade = setInterval(() => {
-        if (music.volume < 1) {
-            music.volume += 0.03;
-        } else {
-            clearInterval(fade);
-        }
-    }, 200);
+// CAR SIZE SELECTION
+const sizes = document.querySelectorAll(".sizes button");
 
-    // remove listeners after start
-    document.removeEventListener("click", startMusic);
-    document.removeEventListener("scroll", startMusic);
-    document.removeEventListener("touchstart", startMusic);
-}
+sizes.forEach((button,index) => {
 
-// triggers
-document.addEventListener("click", startMusic);
-document.addEventListener("scroll", startMusic);
-document.addEventListener("touchstart", startMusic);
+    button.onclick = () => {
+
+        size = index;
+
+        sizes.forEach((item,current) => {
+            item.setAttribute("aria-pressed",current === index);
+        });
+
+        draw();
+    };
+
+});
+
+// WHATSAPP BOOKING
+$("send").onclick = () => {
+
+    if (!picked.size) {
+        alert("Add at least one service first.");
+        return;
+    }
+
+    const message = [
+
+        "Hi Shine Master Solution, I would like to book:",
+
+        ...[...picked].map(i =>
+            "- " + all[i][0] + " RM" + all[i][size+1]
+        ),
+
+        "Car size: " + sizes[size].textContent,
+
+        "Name: " + $("name").value,
+
+        "Car: " + $("car").value,
+
+        "Date/time: " + $("date").value + " " + $("time").value,
+
+        "Estimated total: RM" +
+            [...picked].reduce((total,i) =>
+                total + all[i][size+1],0
+            )
+
+    ].join("\n");
+
+    window.open(
+        "https://wa.me/" + WHATSAPP +
+        "?text=" + encodeURIComponent(message),
+        "_blank",
+        "noopener"
+    );
+
+};
+
+draw();
 
 
 </script>
+
 </body>
 </html>
