@@ -215,39 +215,77 @@ h1 span { color:var(--gold); }
     background:rgba(116,32,151,.16);
 }
 
-/* MERCEDES STYLE SVG DISPLAY */
+/* MERCEDES IMAGE HERO */
 .car-stage {
     position:relative;
     min-width:0;
-    min-height:310px;
+    min-height:410px;
     display:flex;
     justify-content:center;
     align-items:center;
     overflow:hidden;
     border-radius:25px;
+    isolation:isolate;
+    background:#08070d url("{{ url_for('static', filename='merc.jpeg') }}") center center / cover no-repeat;
+    box-shadow:0 18px 55px rgba(0,0,0,.55);
+}
+
+.car-stage::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
     background:
-        radial-gradient(ellipse at 50% 75%,rgba(163,43,234,.34),transparent 60%),
-        linear-gradient(145deg,rgba(37,19,55,.2),rgba(7,7,14,.1));
+        linear-gradient(90deg,rgba(5,4,10,.82),rgba(5,4,10,.28) 65%,rgba(5,4,10,.12)),
+        linear-gradient(0deg,rgba(5,4,10,.55),transparent 55%);
 }
 
-.car-stage:before {
+.car-stage::after {
     content:"";
     position:absolute;
-    width:85%;
-    height:2px;
-    bottom:45px;
-    background:linear-gradient(90deg,transparent,var(--purple-light),var(--gold),transparent);
-    box-shadow:0 0 28px var(--purple);
+    inset:0;
+    z-index:0;
+    border:1px solid rgba(225,190,92,.3);
+    border-radius:25px;
+    box-shadow:inset 0 0 55px rgba(0,0,0,.35);
 }
 
-.car-stage:after {
-    content:"";
-    position:absolute;
-    width:75%;
-    height:70px;
-    bottom:12px;
-    background:radial-gradient(ellipse,rgba(179,62,239,.3),transparent 70%);
-    filter:blur(12px);
+.car-overlay {
+    position:relative;
+    z-index:2;
+    width:100%;
+    padding:35px;
+    text-align:left;
+    text-shadow:0 3px 16px rgba(0,0,0,.9);
+}
+
+.car-overlay .overlay-eyebrow {
+    color:var(--gold-light);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:4px;
+    margin-bottom:12px;
+}
+
+.car-overlay h2 {
+    margin:0;
+    color:#fff;
+    font-size:clamp(27px,4vw,46px);
+    line-height:1.05;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.car-overlay h2 span {
+    color:var(--gold);
+}
+
+.car-overlay p {
+    margin:15px 0 0;
+    color:#eee5f2;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:3px;
 }
 
 .car-art {
@@ -573,7 +611,7 @@ footer .wrap {
     gap:12px;
 }
 
-#total {
+#footer-total {
     color:var(--gold);
     font-size:13px;
     font-weight:800;
@@ -655,7 +693,7 @@ footer .wrap {
 
     footer .wrap { gap:7px; }
 
-    #total { font-size:11px; }
+    #footer-total { font-size:11px; }
 
     #send { padding:11px 12px;font-size:11px; }
 
@@ -665,7 +703,108 @@ footer .wrap {
 @media(prefers-reduced-motion:reduce) {
     .drop,.car-art { animation:none; }
 }
+
+
+/* LUXURY MERCEDES HERO SLIDER */
+.car-stage {
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:410px;
+    padding:28px 24px;
+    overflow:hidden;
+    isolation:isolate;
+    border-radius:4px;
+    border:1px solid rgba(245,207,85,.45);
+    background:#08070d;
+    box-shadow:0 30px 70px rgba(0,0,0,.6),
+               inset 0 0 0 7px #08070b,
+               inset 0 0 0 8px rgba(245,207,85,.18);
+}
+
+.car-stage .hero-slides {
+    position:absolute;
+    inset:0;
+    z-index:0;
+}
+
+.car-stage .hero-slides img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    opacity:0;
+    transition:opacity 1.2s ease;
+}
+
+.car-stage .hero-slides img.active {
+    opacity:1;
+}
+
+.car-stage::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:linear-gradient(
+        0deg,
+        rgba(5,4,10,.82),
+        rgba(5,4,10,.35) 60%,
+        rgba(5,4,10,.48)
+    );
+}
+
+.car-stage::after {
+    content:"";
+    position:absolute;
+    z-index:2;
+    width:65%;
+    height:1px;
+    bottom:105px;
+    background:linear-gradient(
+        90deg,transparent,#f5cf55,transparent
+    );
+    box-shadow:0 8px 24px 3px rgba(245,207,85,.25);
+}
+
+.car-overlay {
+    position:relative;
+    z-index:3;
+    width:100%;
+    padding:35px 10px;
+    text-align:center;
+    text-shadow:0 3px 16px rgba(0,0,0,.95);
+}
+
+.car-overlay h2 {
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:600;
+    font-size:clamp(26px,3vw,38px);
+    letter-spacing:3px;
+}
+
+.car-overlay .overlay-eyebrow,
+.car-overlay p {
+    font-size:10px;
+    font-weight:400;
+    letter-spacing:5px;
+}
+
+@media(max-width:600px) {
+    .car-stage {
+        min-height:300px;
+        padding:20px 12px;
+    }
+    .car-stage::after {
+        bottom:90px;
+    }
+}
+
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -724,151 +863,23 @@ footer .wrap {
     </div>
 
     <div class="car-stage">
-        <!-- Inline SVG luxury Mercedes-inspired sedan illustration -->
-        <svg class="car-art" viewBox="0 0 760 390"
-             xmlns="http://www.w3.org/2000/svg"
-             role="img" aria-label="Luxury black Mercedes-style sedan">
+        <div class="hero-slides">
+            <img src="{{ url_for('static', filename='car/merc.jpeg') }}" class="active" alt="Mercedes">
+            <img src="{{ url_for('static', filename='car/merc2.jpeg') }}" alt="Mercedes">
+            <img src="{{ url_for('static', filename='car/merc3.jpeg') }}" alt="Mercedes">
+            <img src="{{ url_for('static', filename='car/merc4.jpeg') }}" alt="Mercedes">
+        </div>
 
-            <defs>
-                <linearGradient id="bodyPaint" x1="0" y1="0" x2="0.8" y2="1">
-                    <stop offset="0" stop-color="#77717e"/>
-                    <stop offset=".18" stop-color="#22202b"/>
-                    <stop offset=".48" stop-color="#08080e"/>
-                    <stop offset=".72" stop-color="#38313f"/>
-                    <stop offset="1" stop-color="#08070d"/>
-                </linearGradient>
-
-                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#8b9bad"/>
-                    <stop offset=".25" stop-color="#252c3b"/>
-                    <stop offset="1" stop-color="#080b14"/>
-                </linearGradient>
-
-                <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#f5e5a0"/>
-                    <stop offset=".4" stop-color="#8d8b9a"/>
-                    <stop offset="1" stop-color="#26232d"/>
-                </linearGradient>
-
-                <linearGradient id="headlight" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#fff"/>
-                    <stop offset="1" stop-color="#9b61ff"/>
-                </linearGradient>
-            </defs>
-
-            <!-- Ground reflection -->
-            <ellipse cx="390" cy="335" rx="320" ry="24"
-                     fill="#a52ce8" opacity=".18"/>
-
-            <!-- Car body -->
-            <path d="M73 265
-                     L95 219
-                     Q109 194 151 184
-                     L235 166
-                     L302 105
-                     Q329 78 375 76
-                     L503 79
-                     Q544 83 573 121
-                     L625 185
-                     L677 207
-                     Q704 219 711 247
-                     L707 278
-                     Q700 296 675 300
-                     L105 300
-                     Q76 296 73 265Z"
-                  fill="url(#bodyPaint)"
-                  stroke="#a7a0b2" stroke-width="3"/>
-
-            <!-- Windows -->
-            <path d="M263 165 L320 105 Q338 91 373 91
-                     L423 93 L431 165Z"
-                  fill="url(#glass)" stroke="#777486" stroke-width="3"/>
-
-            <path d="M441 94 L500 96 Q525 100 545 129
-                     L571 166 L443 165Z"
-                  fill="url(#glass)" stroke="#777486" stroke-width="3"/>
-
-            <path d="M438 97 L438 165" stroke="#b5aebd" stroke-width="3"/>
-
-            <!-- Window reflections -->
-            <path d="M287 154 L330 109" stroke="#e3d6f2" stroke-width="4" opacity=".3"/>
-            <path d="M462 104 L526 148" stroke="#e3d6f2" stroke-width="4" opacity=".2"/>
-
-            <!-- Door lines -->
-            <path d="M254 174 L230 276 M437 172 L435 279 M580 177 L601 274"
-                  stroke="#918898" stroke-width="2" opacity=".65"/>
-
-            <!-- Door handles -->
-            <path d="M326 206 L363 205 M475 205 L508 205"
-                  stroke="#e5d5ad" stroke-width="4" stroke-linecap="round"/>
-
-            <!-- Front grille -->
-            <path d="M83 222 Q128 196 184 207 L172 264
-                     Q123 272 83 251Z"
-                  fill="#090910" stroke="#aaa2b4" stroke-width="3"/>
-
-            <path d="M97 222 L169 222 M91 232 L174 232 M88 243 L174 243"
-                  stroke="#8c8497" stroke-width="3"/>
-
-            <!-- Star-like grille emblem -->
-            <circle cx="139" cy="236" r="18" fill="#15141d" stroke="url(#metal)" stroke-width="3"/>
-            <path d="M139 220 L139 251 M125 244 L139 220 L153 244"
-                  stroke="#e8dfc9" stroke-width="2.5" fill="none"/>
-
-            <!-- Headlights -->
-            <path d="M180 207 Q213 187 248 188 L226 218
-                     Q204 224 176 221Z"
-                  fill="url(#headlight)" stroke="#e8d9ff" stroke-width="2"/>
-            <path d="M178 214 L226 208" stroke="#fff" stroke-width="3"/>
-
-            <!-- Front bumper and lower grille -->
-            <path d="M84 256 Q119 278 174 265 L204 282
-                     Q152 305 91 282Z"
-                  fill="#08080e" stroke="#777180" stroke-width="2"/>
-
-            <path d="M110 276 L171 276" stroke="#aaa1b5" stroke-width="3"/>
-
-            <!-- Rear light -->
-            <path d="M635 210 Q676 212 694 238
-                     L687 253 L641 239Z"
-                  fill="#9e174e" stroke="#ff8eb6" stroke-width="2"/>
-
-            <!-- Wheels -->
-            <g>
-                <circle cx="236" cy="286" r="57" fill="#08080b" stroke="#77717f" stroke-width="5"/>
-                <circle cx="236" cy="286" r="42" fill="#292632" stroke="url(#metal)" stroke-width="5"/>
-                <circle cx="236" cy="286" r="10" fill="#c4b6ce"/>
-                <g stroke="#c3b9cb" stroke-width="4">
-                    <path d="M236 246 V326 M196 286 H276 M208 258 L264 314 M264 258 L208 314"/>
-                </g>
-                <circle cx="236" cy="286" r="25" fill="none" stroke="#77717f" stroke-width="3"/>
-            </g>
-
-            <g>
-                <circle cx="584" cy="286" r="57" fill="#08080b" stroke="#77717f" stroke-width="5"/>
-                <circle cx="584" cy="286" r="42" fill="#292632" stroke="url(#metal)" stroke-width="5"/>
-                <circle cx="584" cy="286" r="10" fill="#c4b6ce"/>
-                <g stroke="#c3b9cb" stroke-width="4">
-                    <path d="M584 246 V326 M544 286 H624 M556 258 L612 314 M612 258 L556 314"/>
-                </g>
-                <circle cx="584" cy="286" r="25" fill="none" stroke="#77717f" stroke-width="3"/>
-            </g>
-
-            <!-- Body highlights -->
-            <path d="M190 188 Q360 154 551 187"
-                  stroke="#eee0ff" stroke-width="3" opacity=".35" fill="none"/>
-            <path d="M285 277 Q405 290 536 276"
-                  stroke="#c36aff" stroke-width="3" opacity=".35" fill="none"/>
-
-            <!-- Side mirror -->
-            <path d="M559 175 Q580 161 598 179 L586 194 L560 189Z"
-                  fill="#17141f" stroke="#b9afc5" stroke-width="2"/>
-
-        </svg>
-        <div class="car-caption">PREMIUM AUTOMOTIVE DETAILING</div>
+        <div class="car-overlay">
+            <div class="overlay-eyebrow">THE ART OF AUTOMOTIVE CARE</div>
+            <h2>DRIVE IN STYLE.<br><span>SHINE WITH PRIDE.</span></h2>
+            <p>PREMIUM AUTOMOTIVE DETAILING</p>
+        </div>
     </div>
+    
 
 </section>
+
 
 <div class="wrap benefits">
     <div class="benefit">
@@ -970,7 +981,7 @@ footer .wrap {
 
 <footer>
     <div class="wrap">
-        <span id="total" aria-live="polite">0 selected, estimated RM0</span>
+        <span id="footer-total" aria-live="polite">0 selected, estimated RM0</span>
         <button type="button" id="send">Book on WhatsApp ↗</button>
     </div>
 </footer>
@@ -1105,7 +1116,7 @@ function draw() {
         0
     );
 
-    document.querySelectorAll("#total").forEach(el => {
+    document.querySelectorAll("#total, #footer-total").forEach(el => {
         el.textContent = picked.size + " selected, estimated RM" + sum;
     });
 }
@@ -1189,6 +1200,24 @@ $("send").onclick = () => {
     );
 
 };
+
+
+
+
+// AUTOMATIC MERCEDES HERO SLIDESHOW
+(() => {
+    const slides = document.querySelectorAll(".hero-slides img");
+    if (slides.length < 2) return;
+
+    let active = 0;
+
+    setInterval(() => {
+        slides[active].classList.remove("active");
+        active = (active + 1) % slides.length;
+        slides[active].classList.add("active");
+    }, 5000);
+})();
+
 
 draw();
 
